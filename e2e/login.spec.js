@@ -1,14 +1,18 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
+import { invalidUser } from '../test-data/users';
 
-test('shows error for wrong password', async ({ page }) => {
+let loginPage;
+
+test.beforeEach(async ({ page }) => {
     const homePage = new HomePage(page);
-    const loginPage = new LoginPage(page);
-
+    loginPage = new LoginPage(page);
     await homePage.goto();
     await homePage.openLogin();
-    await loginPage.login('wrong.user@example.com', 'WrongPass123');
+});
 
+test('shows error for wrong password', async () => {
+    await loginPage.login(invalidUser.email, invalidUser.password);
     await expect(loginPage.errorMessage).toBeVisible();
 });
