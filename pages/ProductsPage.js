@@ -16,4 +16,15 @@ export class ProductsPage {
     await this.searchBox.fill(productName);
     await this.searchButton.click();
   }
+   // Add the first product in the list, then open the cart
+  async addFirstProductToCart() {
+    await this.page.locator('.features_items .productinfo .add-to-cart').first().click();
+    await this.page.getByRole('link', { name: 'View Cart' }).click();
+  }   // Add the first product in the list, then open the cart
+  async addFirstProductToCart() {
+    // Wait until the page and its scripts have fully loaded
+    await this.page.waitForLoadState('load');
+    await this.page.locator('.features_items .productinfo .add-to-cart').first().click();
+    await this.page.getByRole('link', { name: 'View Cart' }).click();
+  }
 }
