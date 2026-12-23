@@ -5,4 +5,5 @@ test('home page loads', async ({ page }) => {
     const homePage = new HomePage(page);
     await homePage.goto();
     await expect(page).toHaveTitle(/Automation/);
+    
 });
